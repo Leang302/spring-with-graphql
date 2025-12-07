@@ -1,0 +1,25 @@
+services:
+  db:
+    # Using 'postgres:latest' will pull the most recent stable version.
+    # For production, it's highly recommended to pin to a specific major version
+    # like 'postgres:16-alpine' for stability and smaller image size.
+    image: postgres:latest
+    container_name: postgres_db_graphql
+    restart: unless-stopped
+    environment:
+      # Required environment variables for the PostgreSQL image
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      # Optional: Set a specific port for the database, if not 5432
+      # PGPORT: 5432
+    volumes:
+      # This creates a persistent volume for your data.
+      # Data will be saved across container restarts.
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      # Maps the container's port 5432 (default for Postgres) to the host's port 5432
+      - "5433:5432"
+
+volumes:
+  postgres_data:

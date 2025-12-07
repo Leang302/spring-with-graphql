@@ -1,0 +1,16 @@
+type Query {
+    allProducts: [Product!]!
+    categoryById(id: ID!): Category
+}
+
+type Product {
+    id: ID!
+    name: String!
+    description: String!
+    category: Category!
+}
+
+type Category {
+    id: ID!
+    name: String!
+}
