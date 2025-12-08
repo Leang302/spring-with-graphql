@@ -1,5 +1,10 @@
 type Query {
-    allProducts: [Product!]!
+    allProducts(
+        createdAfter: String
+        createdBefore: String
+        updatedAfter: String
+        updatedBefore: String
+    ): [Product!]
     categoryById(id: ID!): Category
 }
 
@@ -8,6 +13,8 @@ type Product {
     name: String!
     description: String!
     category: Category!
+    createdAt: String!
+    updatedAt: String!
 }
 
 type Category {

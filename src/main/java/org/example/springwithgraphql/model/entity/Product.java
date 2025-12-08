@@ -11,7 +11,7 @@ import org.example.springwithgraphql.model.dto.response.ProductResponse;
 @Builder
 @Entity(name = "products")
 @Table(name = "PRODUCT")
-public class Product {
+public class Product extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

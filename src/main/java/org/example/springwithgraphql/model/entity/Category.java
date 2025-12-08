@@ -13,7 +13,7 @@ import java.util.Set;
 @Builder
 @Entity(name = "categories")
 @Table(name = "CATEGORY")
-public class Category {
+public class Category extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
